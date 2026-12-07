@@ -67,6 +67,18 @@
   ],
   "files": [
     {
+      "id": "english-primary-6-t1-welcome-unit1",
+      "stage": "primary",
+      "grade": "السادس الابتدائي",
+      "subject": "english",
+      "title": "Welcome! · Unit 1: Living Things",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/english-primary-6-t1-welcome-unit1.pdf",
+      "date": "2026-12-08"
+    },
+    {
       "id": "english-thanawi-1-t1-unit1",
       "stage": "high",
       "grade": "الأول الثانوي",
