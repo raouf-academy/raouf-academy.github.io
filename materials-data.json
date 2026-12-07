@@ -63,6 +63,18 @@
   ],
   "files": [
     {
+      "id": "science-mutawassit-1-t1-unit1",
+      "stage": "middle",
+      "grade": "الأول المتوسط",
+      "subject": "science",
+      "title": "الوحدة الأولى: العلم وتفاعلات الأجسام",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/science-mutawassit-1-t1-unit1.pdf",
+      "date": "2026-12-08"
+    },
+    {
       "id": "math-mutawassit-1-t1-algebra-functions",
       "stage": "middle",
       "grade": "الأول المتوسط",
