@@ -24,7 +24,7 @@ window.ACADEMY_PRICING = {
     defaultSessions: 2,
 
     // مدد الحصة بالدقايق اللي تظهر في الحاسبة.
-    durations: [45, 60, 75, 90],
+    durations: [40, 60, 90, 120],
     defaultDuration: 60,
 
     // عرض العام الجديد: بيختفي لوحده بعد التاريخ المكتوب.
