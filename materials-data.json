@@ -63,6 +63,18 @@
   ],
   "files": [
     {
+      "id": "arabic-primary-6-t1-unit1",
+      "stage": "primary",
+      "grade": "السادس الابتدائي",
+      "subject": "arabic",
+      "title": "الوحدة الأولى: قدوات ومثل عليا",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/arabic-primary-6-t1-unit1.pdf",
+      "date": "2026-12-08"
+    },
+    {
       "id": "science-primary-6-t1-cell-theory",
       "stage": "primary",
       "grade": "السادس الابتدائي",
