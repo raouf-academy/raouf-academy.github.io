@@ -63,6 +63,18 @@
   ],
   "files": [
     {
+      "id": "math-mutawassit-1-t1-algebra-functions",
+      "stage": "middle",
+      "grade": "الأول المتوسط",
+      "subject": "math",
+      "title": "الوحدة الأولى: الجبر والدوال — الفصل ١",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/math-mutawassit-1-t1-algebra-functions.pdf",
+      "date": "2026-12-08"
+    },
+    {
       "id": "arabic-primary-6-t1-unit1",
       "stage": "primary",
       "grade": "السادس الابتدائي",
