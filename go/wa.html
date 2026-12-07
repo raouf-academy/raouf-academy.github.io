@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جاري التحويل إلى واتساب</title>
+<meta name="robots" content="noindex">
+<style>body{font-family:system-ui,Tahoma,sans-serif;background:#0a1c40;color:#f7f3e6;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#f3dc96}</style>
+</head><body>
+<p>جاري التحويل إلى واتساب…</p>
+<p><a id="fallback" href="#">اضغط هنا لو ما اشتغل التحويل</a></p>
+<script>
+(function () {
+    var q = new URLSearchParams(location.search);
+    var to = q.get('to') === 'secondary' ? '201044796605' : '201035488021';
+    var kind = q.get('m');
+    var text = kind === 'price' ? 'السلام عليكم، أرغب في معرفة أسعار الحصص في أكاديمية الرؤوف.' : kind === 'materials' ? 'السلام عليكم، أرغب في معرفة موعد نزول الملازم المجانية في أكاديمية الرؤوف.' : 'السلام عليكم، أرغب في حجز الحصة التجريبية المجانية في أكاديمية الرؤوف.';
+    var url = 'https://wa.me/' + to + '?text=' + encodeURIComponent(text);
+    document.getElementById('fallback').href = url;
+    location.replace(url);
+})();
+</script>
+</body></html>
