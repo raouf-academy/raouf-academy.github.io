@@ -63,6 +63,18 @@
   ],
   "files": [
     {
+      "id": "math-thanawi-1-t1-reasoning-proof",
+      "stage": "high",
+      "grade": "الأول الثانوي",
+      "subject": "math",
+      "title": "الفصل الأول: التبرير والبرهان",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/math-thanawi-1-t1-reasoning-proof.pdf",
+      "date": "2026-12-08"
+    },
+    {
       "id": "social-mutawassit-1-t1-unit1",
       "stage": "middle",
       "grade": "الأول المتوسط",
