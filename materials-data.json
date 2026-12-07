@@ -67,6 +67,18 @@
   ],
   "files": [
     {
+      "id": "english-thanawi-1-t1-unit1",
+      "stage": "high",
+      "grade": "الأول الثانوي",
+      "subject": "english",
+      "title": "Unit 1: Big Changes",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 5,
+      "path": "materials/english-thanawi-1-t1-unit1.pdf",
+      "date": "2026-12-08"
+    },
+    {
       "id": "chem-thanawi-1-t1-intro",
       "stage": "high",
       "grade": "الأول الثانوي",
