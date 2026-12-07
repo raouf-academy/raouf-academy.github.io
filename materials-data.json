@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "stages": [
     {
       "key": "primary",
@@ -62,6 +62,18 @@
     }
   ],
   "files": [
+    {
+      "id": "science-primary-6-t1-cell-theory",
+      "stage": "primary",
+      "grade": "السادس الابتدائي",
+      "subject": "science",
+      "title": "الوحدة الأولى: تنوع الحياة — الفصل الأول: نظرية الخلية",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/science-primary-6-t1-cell-theory.pdf",
+      "date": "2026-12-08"
+    },
     {
       "id": "math-primary-6-t1-decimals",
       "stage": "primary",
