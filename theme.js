@@ -5,10 +5,6 @@
 
   function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
-  function system() {
-    try { return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
-    catch (e) { return 'light'; }
-  }
   function paint(mode) {
     root.setAttribute('data-theme', mode);
     var dark = mode === 'dark';
@@ -20,7 +16,8 @@
     }
   }
 
-  paint(root.getAttribute('data-theme') || read() || system());
+  // First visit always opens light; a saved choice always wins.
+  paint(read() === 'dark' ? 'dark' : 'light');
 
   document.addEventListener('click', function (e) {
     var btn = e.target && e.target.closest ? e.target.closest('[data-theme-toggle]') : null;
@@ -29,10 +26,4 @@
     paint(next);
     save(next);
   });
-
-  try {
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (ev) {
-      if (!read()) paint(ev.matches ? 'dark' : 'light');
-    });
-  } catch (e) {}
 })();
