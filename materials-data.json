@@ -59,9 +59,25 @@
     {
       "key": "social",
       "label": "اجتماعيات"
+    },
+    {
+      "key": "chemistry",
+      "label": "كيمياء"
     }
   ],
   "files": [
+    {
+      "id": "chem-thanawi-1-t1-intro",
+      "stage": "high",
+      "grade": "الأول الثانوي",
+      "subject": "chemistry",
+      "title": "الفصل الأول: مقدمة في علم الكيمياء",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/chem-thanawi-1-t1-intro.pdf",
+      "date": "2026-12-08"
+    },
     {
       "id": "math-thanawi-1-t1-reasoning-proof",
       "stage": "high",
