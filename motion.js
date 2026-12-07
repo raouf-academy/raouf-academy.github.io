@@ -48,16 +48,20 @@
     [].slice.call(document.querySelectorAll('[data-count]')).forEach(function (el) {
         var target = Number(el.getAttribute('data-count')) || 0;
         if (!target || reduce) { el.textContent = ar(target); return; }
-        var start = null;
+        var started = 0;
         function step(now) {
-            if (start === null) start = now;
-            var p = Math.min(1, (now - start) / 900);
+            if (!started) started = now;
+            var p = Math.min(1, (now - started) / 900);
             var eased = 1 - Math.pow(1 - p, 3);
             el.textContent = ar(Math.round(target * eased));
-            if (p < 1) requestAnimationFrame(step);
+            if (p < 1) {
+                requestAnimationFrame(step);
+            } else {
+                el.textContent = ar(target);
+            }
         }
         requestAnimationFrame(step);
-        setTimeout(function () { el.textContent = ar(target); }, 1600);
+        setTimeout(function () { el.textContent = ar(target); }, 1400);
     });
 
     /* ---- light parallax (translate keeps CSS transforms intact) ---- */
@@ -79,34 +83,48 @@
         apply();
     }
 
-    /* ---- hook: tap an answer ---- */
-    [].slice.call(document.querySelectorAll('[data-hook]')).forEach(function (hook) {
-        var choices = [].slice.call(hook.querySelectorAll('.aca-hook__choice'));
-        var fix = hook.querySelector('.aca-hook__fix');
-        choices.forEach(function (choice) {
-            choice.addEventListener('click', function () {
-                var right = choice.getAttribute('data-right') === 'true';
-                choices.forEach(function (c) {
-                    c.classList.remove('is-picked', 'is-wrong');
-                    if (c.getAttribute('data-right') === 'true') c.classList.add('is-right');
-                });
-                choice.classList.add(right ? 'is-picked' : 'is-wrong');
-                if (!right && !reduce && choice.animate) {
-                    choice.animate([
-                        { transform: 'translateX(0)' },
-                        { transform: 'translateX(-5px)' },
-                        { transform: 'translateX(5px)' },
-                        { transform: 'translateX(0)' }
-                    ], { duration: 320, easing: 'ease-in-out' });
-                }
-                if (fix) {
-                    fix.classList.add('is-live');
-                    fix.textContent = right
-                        ? 'صح. ده اللي بنعمله في أول حصة: نفكّك السؤال خطوة خطوة.'
-                        : 'مش دقيقة. الإجابة ٤: ٢س = ٨، يبقى س = ٤.';
-                }
+    /* ---- spotlight: rotate the three points ---- */
+    [].slice.call(document.querySelectorAll('[data-spot]')).forEach(function (spot) {
+        var slides = [].slice.call(spot.querySelectorAll('[data-spot-slide]'));
+        var dots = [].slice.call(spot.querySelectorAll('[data-spot-dot]'));
+        var bar = spot.querySelector('.aca-spot__bar span');
+        var interval = Number(spot.getAttribute('data-interval')) || 5000;
+        var index = 0;
+        var paused = false;
+        var timer = null;
+
+        function paint() {
+            slides.forEach(function (slide, i) {
+                slide.classList.toggle('is-on', i === index);
+                slide.setAttribute('aria-hidden', i === index ? 'false' : 'true');
             });
+            dots.forEach(function (dot, i) { dot.classList.toggle('is-on', i === index); });
+            if (bar && !reduce) {
+                bar.style.animation = 'none';
+                void bar.offsetWidth;
+                bar.style.animation = '';
+            }
+        }
+
+        function start() {
+            if (reduce || slides.length < 2) return;
+            if (timer) clearInterval(timer);
+            timer = setInterval(function () {
+                if (paused) return;
+                index = (index + 1) % slides.length;
+                paint();
+            }, interval);
+        }
+
+        dots.forEach(function (dot, i) {
+            dot.addEventListener('click', function () { index = i; paint(); start(); });
         });
+        spot.addEventListener('pointerenter', function () { paused = true; });
+        spot.addEventListener('pointerleave', function () { paused = false; });
+        spot.addEventListener('focusin', function () { paused = true; });
+        spot.addEventListener('focusout', function () { paused = false; });
+        paint();
+        start();
     });
 
     /* ---- sticky mobile cta ---- */
