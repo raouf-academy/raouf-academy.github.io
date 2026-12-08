@@ -407,8 +407,19 @@
             }
             if (ratingField) ratingField.value = rating ? ar(rating) + ' من ٥' : '';
             var ajax = form.getAttribute('data-ajax');
-            if (!ajax || !window.fetch) return;
             e.preventDefault();
+            function toWhatsapp() {
+                var lines = ['رأي من زائر موقع أكاديمية الرؤوف'];
+                var nm = (nameField && nameField.value || '').trim();
+                if (nm) lines.push('الاسم: ' + nm);
+                if (stageField && stageField.value) lines.push('المرحلة: ' + stageField.value);
+                if (ratingField && ratingField.value) lines.push('التقييم: ' + ratingField.value);
+                lines.push('الرأي: ' + text);
+                window.open('https://wa.me/201035488021?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+                var fb = form.querySelector('[data-review-fallback]');
+                if (fb) fb.classList.add('is-on');
+            }
+            if (!ajax || !window.fetch) { toWhatsapp(); return; }
             if (err) err.classList.remove('is-on');
             form.setAttribute('data-busy', '1');
             if (btn) btn.textContent = 'بنبعت…';
@@ -432,15 +443,7 @@
                 if (sent) sent.classList.add('is-on');
             }).catch(function () {
                 reset();
-                var lines = ['رأي من زائر موقع أكاديمية الرؤوف'];
-                var nm = (nameField && nameField.value || '').trim();
-                if (nm) lines.push('الاسم: ' + nm);
-                if (stageField && stageField.value) lines.push('المرحلة: ' + stageField.value);
-                if (ratingField && ratingField.value) lines.push('التقييم: ' + ratingField.value);
-                lines.push('الرأي: ' + text);
-                window.open('https://wa.me/201035488021?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-                var fb = form.querySelector('[data-review-fallback]');
-                if (fb) fb.classList.add('is-on');
+                toWhatsapp();
             });
         });
     });
