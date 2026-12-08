@@ -29,7 +29,7 @@ window.ACADEMY_PRICING = {
 
     // عرض العام الجديد: بيختفي لوحده بعد التاريخ المكتوب.
     promo: {
-        enabled: false,
+        enabled: true,
         percent: 10,
         until: '2027-01-07',          // آخر يوم للعرض (سنة-شهر-يوم)
         untilLabel: '٧ يناير ٢٠٢٧',

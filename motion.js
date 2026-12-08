@@ -47,7 +47,8 @@
             var strong = banner.querySelector('.aca-promo__body strong');
             var detail = banner.querySelector('.aca-promo__detail');
             if (badge) badge.textContent = ar(pricing.promo.percent) + '٪';
-            if (strong) strong.textContent = 'خصم ' + ar(pricing.promo.percent) + '٪ ' + pricing.promo.label;
+            if (strong) strong.textContent = 'خصم ' + ar(pricing.promo.percent) + '٪ ' +
+                String(pricing.promo.label || '').replace(/^\s*خصم\s*/, '');
             if (detail) detail.textContent = 'ومش بيتجمع مع خصم الإحالة.';
         }
     });
