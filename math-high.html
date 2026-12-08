@@ -1271,6 +1271,8 @@ html[data-theme="dark"] .aca-stats__item { background: #131f36; border-color: #2
 html[data-theme="dark"] .aca-stats__item strong { color: var(--aca-gold-light); }
 html[data-theme="dark"] .aca-price3__card { background: #131f36; border-color: #2a3a58; }
 html[data-theme="dark"] .aca-price3__num { color: var(--aca-gold-light); }
+html[data-theme="dark"] .aca-chips li.is-link { background: #1a2740; border-color: rgba(212, 175, 55, .55); box-shadow: none; }
+html[data-theme="dark"] .aca-chips li.is-link a { color: var(--aca-gold-light); }
 html[data-theme="dark"] .aca-btn--gold,
 html[data-theme="dark"] .aca-btn--gold:hover,
 html[data-theme="dark"] .aca-btn--gold:focus-visible { color: #241c00; }
@@ -1384,6 +1386,9 @@ html:root, body, #root, .file-card {
 /* ---------- chips ---------- */
 .aca-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 6px; padding: 0; list-style: none; }
 .aca-chips li { padding: 8px 14px; border-radius: 12px; background: var(--aca-cream); border: 1px solid var(--aca-line); font-size: 14px; color: var(--aca-navy); }
+.aca-chips li.is-link { padding: 0; background: #fff; border-color: rgba(212, 175, 55, .65); box-shadow: 0 2px 8px rgba(10, 28, 64, .05); transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.aca-chips li.is-link a { display: block; padding: 8px 14px; color: #8a6d12; font-weight: 600; text-decoration: none; }
+.aca-chips li.is-link:hover { border-color: var(--aca-gold); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(10, 28, 64, .1); }
 
 /* ---------- teachers ---------- */
 .aca-teachers { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0; }
