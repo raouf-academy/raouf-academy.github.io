@@ -67,24 +67,40 @@
         setTimeout(function () { reveals.forEach(show); }, 2600);
     }
 
-    /* ---- counting numbers ---- */
+    /* ---- counting numbers (with a suffix like + or ٪) ---- */
     [].slice.call(document.querySelectorAll('[data-count]')).forEach(function (el) {
         var target = Number(el.getAttribute('data-count')) || 0;
-        if (!target || reduce) { el.textContent = ar(target); return; }
+        var suffix = el.getAttribute('data-suffix') || '';
+        if (!target || reduce) { el.textContent = ar(target) + suffix; return; }
         var started = 0;
+        var running = false;
         function step(now) {
             if (!started) started = now;
-            var p = Math.min(1, (now - started) / 900);
+            var p = Math.min(1, (now - started) / 1300);
             var eased = 1 - Math.pow(1 - p, 3);
-            el.textContent = ar(Math.round(target * eased));
+            el.textContent = ar(Math.round(target * eased)) + suffix;
             if (p < 1) {
                 requestAnimationFrame(step);
             } else {
-                el.textContent = ar(target);
+                el.textContent = ar(target) + suffix;
             }
         }
-        requestAnimationFrame(step);
-        setTimeout(function () { el.textContent = ar(target); }, 1400);
+        function run() {
+            if (running) return;
+            running = true;
+            requestAnimationFrame(step);
+            setTimeout(function () { el.textContent = ar(target) + suffix; }, 1500);
+        }
+        if ('IntersectionObserver' in window) {
+            var cio = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) { run(); cio.unobserve(entry.target); }
+                });
+            }, { threshold: 0.2 });
+            cio.observe(el);
+        } else {
+            run();
+        }
     });
 
     /* ---- light parallax (translate keeps CSS transforms intact) ---- */
