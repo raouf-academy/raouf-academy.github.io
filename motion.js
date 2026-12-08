@@ -542,4 +542,18 @@
         var callBox = document.getElementById('call');
         if (callBox && callBox.scrollIntoView) callBox.scrollIntoView({ block: 'center' });
     }
+
+    /* ---- سعر الساعة في صفحات المواد: من نفس أرقام prices.js ---- */
+    [].slice.call(document.querySelectorAll('[data-price-stage]')).forEach(function (box) {
+        if (!pricing || !pricing.stages) return;
+        var want = box.getAttribute('data-price-stage');
+        var stage = null;
+        for (var s = 0; s < pricing.stages.length; s++) {
+            if (pricing.stages[s].id === want) { stage = pricing.stages[s]; break; }
+        }
+        var out = box.querySelector('[data-price-rate]');
+        if (!stage || !out || typeof stage.rate !== 'number') return;
+        out.textContent = ar(stage.rate) + ' ' + (pricing.currency || 'ريال');
+        box.hidden = false;
+    });
 })();

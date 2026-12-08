@@ -1,0 +1,71 @@
+/* ==========================================================================
+   ui.css — عناصر مشتركة: شريط الحجز السفلي على الموبايل + سطر السعر في صفحات المواد
+   ========================================================================== */
+
+/* ---- شريط الحجز السفلي (موبايل بس) ---- */
+body > .aca-buybar { display: none; }
+
+@media (max-width: 759px) {
+    body > .aca-buybar {
+        position: fixed;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 80;
+        display: block;
+        padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px));
+        background: rgba(255, 255, 255, .97);
+        border-top: 1px solid var(--aca-line, rgba(10, 28, 64, .12));
+        box-shadow: 0 -8px 24px rgba(10, 28, 64, .12);
+    }
+    html[data-theme="dark"] body > .aca-buybar {
+        background: rgba(11, 20, 38, .97);
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, .45);
+    }
+    body > .aca-buybar .aca-buybar__btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--aca-gold-light, #f3dc96), var(--aca-gold, #d4af37));
+        color: #2a2000;
+        font-size: 16px;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 8px 20px rgba(212, 175, 55, .35);
+    }
+    /* زرار الواتساب العائم يتحول دايرة صغيرة فوق الشريط، وآخر سطر في الصفحة ميلزقش فيه */
+    body.has-buybar .aca-sticky {
+        inset-inline: 14px auto;
+        bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+        width: 54px;
+        height: 54px;
+        padding: 0;
+        gap: 0;
+        border-radius: 50%;
+        font-size: 0;
+    }
+    body.has-buybar .aca-sticky svg { width: 26px; height: 26px; }
+    body.has-buybar { padding-bottom: calc(148px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ---- سطر السعر في صفحات المواد ---- */
+.aca-pricehint {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin: 20px 0 0;
+    padding: 14px 18px;
+    border: 1px solid rgba(212, 175, 55, .55);
+    border-radius: 16px;
+    background: rgba(212, 175, 55, .10);
+    color: var(--aca-navy, #0a1c40);
+}
+.aca-pricehint[hidden] { display: none; }
+.aca-pricehint__price { margin: 0; font-size: 15px; font-weight: 700; }
+.aca-pricehint__price strong { font-size: 22px; font-weight: 800; color: #9c7b22; }
+html[data-theme="dark"] .aca-pricehint__price strong { color: var(--aca-gold-light, #f3dc96); }
+.aca-pricehint__unit { margin-inline-start: 6px; font-size: 13px; font-weight: 600; opacity: .78; }
+.aca-pricehint__sep { opacity: .5; }
+.aca-pricehint__free { margin: 0; font-size: 14px; font-weight: 600; }
