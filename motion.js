@@ -319,7 +319,9 @@
                 items.sort(function (a, b) {
                     return String(b.date || '').localeCompare(String(a.date || ''));
                 });
-                if (!items.length) return;
+                var wrap = box.closest ? box.closest('[data-reviews-hide-empty]') : null;
+                if (!items.length) { if (wrap) wrap.hidden = true; return; }
+                if (wrap) wrap.hidden = false;
                 var more = document.querySelector('[data-reviews-more]');
                 if (more) more.style.display = '';
                 if (limit && items.length > limit) items = items.slice(0, limit);
@@ -438,6 +440,93 @@
         });
     });
 
+    /* ---- «سيب رقمك ونكلمك»: سعودي ومصري بس، وأي رقم غلط بيتمنع قبل الإرسال ---- */
+    var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+    var FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+    function asciiDigits(v) {
+        return String(v == null ? '' : v)
+            .replace(/[٠-٩]/g, function (d) { return String(AR_DIGITS.indexOf(d)); })
+            .replace(/[۰-۹]/g, function (d) { return String(FA_DIGITS.indexOf(d)); });
+    }
+    function phoneE164(raw) {
+        var s = asciiDigits(raw).replace(/[\s\-().\u200e\u200f\u00a0]/g, '');
+        if (!s) return '';
+        if (s.slice(0, 2) === '00') s = '+' + s.slice(2);
+        var saudi = /^(?:\+966|966)?0?(5\d{8})$/.exec(s);
+        if (saudi) return '+966' + saudi[1];
+        var egypt = /^(?:\+20|20)?0?(1[0125]\d{8})$/.exec(s);
+        if (egypt) return '+20' + egypt[1];
+        return '';
+    }
+
+    [].slice.call(document.querySelectorAll('[data-call]')).forEach(function (form) {
+        var nameField = form.querySelector('[name=name]');
+        var phoneField = form.querySelector('[name=phone]');
+        var pageField = form.querySelector('[name=page]');
+        var keyField = form.querySelector('[name=access_key]');
+        var errPhone = form.querySelector('[data-call-err]');
+        var fail = form.querySelector('[data-call-fail]');
+        var sent = form.querySelector('[data-call-sent]');
+        var btn = form.querySelector('[type=submit]');
+        var label = btn ? btn.textContent : '';
+
+        function idle() {
+            form.removeAttribute('data-busy');
+            if (btn) btn.textContent = label;
+        }
+
+        function markPhone(ok) {
+            if (!phoneField) return;
+            phoneField.setAttribute('aria-invalid', ok ? 'false' : 'true');
+            if (errPhone) errPhone.classList.toggle('is-on', !ok);
+        }
+
+        if (phoneField) {
+            phoneField.addEventListener('input', function () {
+                if (phoneE164(phoneField.value)) markPhone(true);
+            });
+        }
+
+        form.addEventListener('submit', function (e) {
+            var name = (nameField && nameField.value ? nameField.value : '').trim();
+            var phone = phoneE164(phoneField ? phoneField.value : '');
+            if (name.length < 2 || !phone) {
+                e.preventDefault();
+                markPhone(!!phone);
+                if (name.length < 2 && nameField) nameField.focus();
+                else if (!phone && phoneField) phoneField.focus();
+                return;
+            }
+            markPhone(true);
+            if (fail) fail.classList.remove('is-on');
+            var ajax = form.getAttribute('data-ajax');
+            if (!ajax || !window.fetch) { if (phoneField) phoneField.value = phone; return; }
+            e.preventDefault();
+            form.setAttribute('data-busy', '1');
+            if (btn) btn.textContent = 'بنبعت…';
+            fetch(ajax, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    access_key: keyField ? keyField.value : '',
+                    name: name,
+                    phone: phone,
+                    page: pageField ? pageField.value : '',
+                    subject: 'طلب مكالمة من زائر موقع أكاديمية الرؤوف',
+                    from_name: 'موقع أكاديمية الرؤوف'
+                })
+            }).then(function (r) { return r.json(); }).then(function (res) {
+                idle();
+                if (!res || String(res.success) !== 'true') throw new Error('rejected');
+                form.reset();
+                if (sent) sent.classList.add('is-on');
+            }).catch(function () {
+                idle();
+                if (fail) fail.classList.add('is-on');
+            });
+        });
+    });
+
     /* ---- coming back from a submission made without JavaScript ---- */
     if (/[?&]sent=1/.test(window.location.search)) {
         [].slice.call(document.querySelectorAll('[data-review-sent]')).forEach(function (el) {
@@ -445,5 +534,12 @@
         });
         var revBox = document.getElementById('reviews');
         if (revBox && revBox.scrollIntoView) revBox.scrollIntoView({ block: 'center' });
+    }
+    if (/[?&]called=1/.test(window.location.search)) {
+        [].slice.call(document.querySelectorAll('[data-call-sent]')).forEach(function (el) {
+            el.classList.add('is-on');
+        });
+        var callBox = document.getElementById('call');
+        if (callBox && callBox.scrollIntoView) callBox.scrollIntoView({ block: 'center' });
     }
 })();
