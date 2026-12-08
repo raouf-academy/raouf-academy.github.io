@@ -379,6 +379,7 @@
         var sent = form.querySelector('[data-review-sent]');
         var err = form.querySelector('[data-review-err]');
         var btn = form.querySelector('[type=submit]');
+        var keyField = form.querySelector('[name=access_key]');
         var label = btn ? btn.textContent : '';
         var rating = 0;
         function paint(v) {
@@ -408,18 +409,7 @@
             if (ratingField) ratingField.value = rating ? ar(rating) + ' من ٥' : '';
             var ajax = form.getAttribute('data-ajax');
             e.preventDefault();
-            function toWhatsapp() {
-                var lines = ['رأي من زائر موقع أكاديمية الرؤوف'];
-                var nm = (nameField && nameField.value || '').trim();
-                if (nm) lines.push('الاسم: ' + nm);
-                if (stageField && stageField.value) lines.push('المرحلة: ' + stageField.value);
-                if (ratingField && ratingField.value) lines.push('التقييم: ' + ratingField.value);
-                lines.push('الرأي: ' + text);
-                window.open('https://wa.me/201035488021?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-                var fb = form.querySelector('[data-review-fallback]');
-                if (fb) fb.classList.add('is-on');
-            }
-            if (!ajax || !window.fetch) { toWhatsapp(); return; }
+            if (!ajax || !window.fetch) { return; }
             if (err) err.classList.remove('is-on');
             form.setAttribute('data-busy', '1');
             if (btn) btn.textContent = 'بنبعت…';
@@ -427,11 +417,11 @@
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify({
+                    access_key: keyField ? keyField.value : '',
                     name: (nameField && nameField.value || '').trim(),
-                    stage: (stageField && stageField.value || ''),
                     rating: ratingField ? ratingField.value : '',
-                    text: text,
-                    _subject: 'رأي جديد من زائر موقع أكاديمية الرؤوف'
+                    message: text,
+                    subject: 'رأي جديد من زائر موقع أكاديمية الرؤوف'
                 })
             }).then(function (r) { return r.json(); }).then(function (res) {
                 reset();
@@ -443,7 +433,7 @@
                 if (sent) sent.classList.add('is-on');
             }).catch(function () {
                 reset();
-                toWhatsapp();
+                if (err) err.classList.add('is-on');
             });
         });
     });
