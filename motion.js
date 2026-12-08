@@ -408,8 +408,8 @@
             }
             if (ratingField) ratingField.value = rating ? ar(rating) + ' من ٥' : '';
             var ajax = form.getAttribute('data-ajax');
+            if (!ajax || !window.fetch) return;
             e.preventDefault();
-            if (!ajax || !window.fetch) { return; }
             if (err) err.classList.remove('is-on');
             form.setAttribute('data-busy', '1');
             if (btn) btn.textContent = 'بنبعت…';
