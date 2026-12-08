@@ -432,7 +432,15 @@
                 if (sent) sent.classList.add('is-on');
             }).catch(function () {
                 reset();
-                if (err) err.classList.add('is-on');
+                var lines = ['رأي من زائر موقع أكاديمية الرؤوف'];
+                var nm = (nameField && nameField.value || '').trim();
+                if (nm) lines.push('الاسم: ' + nm);
+                if (stageField && stageField.value) lines.push('المرحلة: ' + stageField.value);
+                if (ratingField && ratingField.value) lines.push('التقييم: ' + ratingField.value);
+                lines.push('الرأي: ' + text);
+                window.open('https://wa.me/201035488021?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+                var fb = form.querySelector('[data-review-fallback]');
+                if (fb) fb.classList.add('is-on');
             });
         });
     });
