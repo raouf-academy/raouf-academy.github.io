@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "stages": [
     {
       "key": "primary",
@@ -185,6 +185,18 @@
       "pages": 6,
       "path": "materials/math-primary-6-t1-decimals.pdf",
       "date": "2026-12-08"
+    },
+    {
+      "id": "social-primary-6-t1-units1-4",
+      "stage": "primary",
+      "grade": "السادس الابتدائي",
+      "subject": "social",
+      "title": "الوحدات الأربع: التاريخ · الدولة السعودية الأولى · الدولة السعودية الثانية · المملكة العربية السعودية",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/social-primary-6-t1-units1-4.pdf",
+      "date": "2026-12-09"
     }
   ]
 }
