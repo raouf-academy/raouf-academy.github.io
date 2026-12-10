@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "stages": [
     {
       "key": "primary",
@@ -66,6 +66,18 @@
     }
   ],
   "files": [
+    {
+      "id": "math-primary-5-t1-place-value",
+      "stage": "primary",
+      "grade": "الخامس الابتدائي",
+      "subject": "math",
+      "title": "الوحدة الأولى: القيمة المنزلية",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/math-primary-5-t1-place-value.pdf",
+      "date": "2026-12-10"
+    },
     {
       "id": "social-primary-6-t1-units1-4",
       "stage": "primary",
