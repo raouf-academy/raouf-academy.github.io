@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "stages": [
     {
       "key": "primary",
@@ -66,6 +66,18 @@
     }
   ],
   "files": [
+    {
+      "id": "science-primary-5-t1-living-things",
+      "stage": "primary",
+      "grade": "الخامس الابتدائي",
+      "subject": "science",
+      "title": "الوحدة الأولى: تنوع الحياة",
+      "term": "الفصل الدراسي الأول ١٤٤٨هـ",
+      "type": "summary",
+      "pages": 6,
+      "path": "materials/science-primary-5-t1-living-things.pdf",
+      "date": "2026-12-11"
+    },
     {
       "id": "math-primary-5-t1-place-value",
       "stage": "primary",
